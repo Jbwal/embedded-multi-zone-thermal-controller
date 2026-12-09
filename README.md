@@ -1,4 +1,5 @@
 # Embedded Multi-Zone Thermal Controller
+HSI Project
 
 ## Overview
 
