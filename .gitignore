@@ -1,0 +1,29 @@
+# Fichiers de compilation
+build/
+*.o
+*.d
+*.map
+
+# Firmware généré
+firmware.elf
+firmware.bin
+firmware.hex
+
+# Fichiers temporaires
+*.log
+*.tmp
+*.swp
+*~
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Système
+.DS_Store
+Thumbs.db
