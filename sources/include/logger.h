@@ -49,6 +49,13 @@ void    logger_push(log_level_t level, log_source_t src, uint8_t code, uint16_t 
 /* vide 4 elements du buffer pour envoie au serveur disant */
 uint8_t logger_flush_to_udp(void);
 
+/* Affiche les éléments du buffer */
 void display_head(void);
+
+/* Affiche le nombre de logs dans le buffer */
 void display_count(void);
+
+/* Affiche le nombre de logs supprimés */
+void display_dropped_logs(void);
+
 #endif

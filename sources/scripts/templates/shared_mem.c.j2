@@ -1,3 +1,7 @@
+/* CE FICHIER EST AUTOMATIQUEMENT GENERE */
+/* NE PAS LE MODIFIER A LA MAIN */
+
+
 #include "shared_mem.h"
 #include "logger.h"
 

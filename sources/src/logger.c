@@ -2,6 +2,7 @@
 #include <stdbool.h>
 #include "../include/logger.h"
 #include "../include/bsp.h"
+#include "../include/shared_mem.h"
 
 static RingBuffer rb;
 
@@ -20,10 +21,13 @@ void logger_push(log_level_t level, log_source_t src, uint8_t code, uint16_t val
     rb.log_entries[rb.head].source = src;
     rb.log_entries[rb.head].event_code = code;
     rb.log_entries[rb.head].event_value = value;
-    
+
     /* On check si le buffer est plein, on fait avancer la tail*/
     if(rb.count == LOG_QUEUE_CAPACITY){
         rb.tail = (rb.tail + 1) % LOG_QUEUE_CAPACITY; 
+
+        /* On incrémente le nombre de logs supprimés */
+        shm_set_dropped_logs(shm_get_dropped_logs() + 1);
     }
     else{
         rb.count++;
@@ -33,7 +37,24 @@ void logger_push(log_level_t level, log_source_t src, uint8_t code, uint16_t val
     rb.head = (rb.head + 1) % LOG_QUEUE_CAPACITY;
 }
 
+/* TBD*/
+/* vide 4 elements du buffer pour envoie au serveur disant */
+uint8_t logger_flush_to_udp(void){
+    bsp_debug_puts("Flushing logs to UDP...\n");
+    bsp_debug_puts("Fonction en cours de développement\n");
 
+    return 1U;
+}
+
+
+
+/*
+------------------------------------------------------------------------------
+------------------------------------------------------------------------------
+---------------------- FONCTIONS D'AFFICHAGE POUR DEBUG ----------------------
+------------------------------------------------------------------------------
+------------------------------------------------------------------------------
+*/
 
 /* Je voulais afficher une case du ring buffer, donc un log, mais le bsp_puts ne peut 
    afficher qu'une suite de caractères ascii terminée par \0, on doit donc sérialiser les 
@@ -56,6 +77,7 @@ static char *append_u32(char *dst, uint32_t v)
     return dst;
 }
 
+/* Affiche le nombre de logs dans le buffer */
 void display_count(void)
 {
     char buf[12];
@@ -66,6 +88,18 @@ void display_count(void)
     bsp_debug_puts(buf);
 }
 
+/* Affiche le nombre de logs supprimés */
+void display_dropped_logs(void)
+{
+    char buf[12];
+    char *p = append_u32(buf, shm_get_dropped_logs());
+
+    *p++ = '\n';
+    *p = '\0';
+    bsp_debug_puts(buf);
+}
+
+/* Affiche le dernier log ajouté */
 void display_head(void)
 {
     static char buf[48];  
@@ -89,3 +123,4 @@ void display_head(void)
 
     bsp_debug_puts(buf);
 }
+
