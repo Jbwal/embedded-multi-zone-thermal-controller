@@ -1,0 +1,41 @@
+/* CE FICHIER EST AUTOMATIQUEMENT GENERE */
+/* NE PAS LE MODIFIER A LA MAIN */
+
+
+#include "shared_mem.h"
+#include "logger.h"
+
+typedef struct {
+{% for v in vars %}
+    {{ v.type }} {{ v.name }};
+{% endfor %}
+} shared_memory_t;
+
+static shared_memory_t s_shm;
+
+void shm_init(void) {
+{% for v in vars %}
+    s_shm.{{ v.name }} = ({{ v.type }}){{ v.default }}U;
+{% endfor %}
+}
+
+{% for v in vars %}
+{{ v.type }} shm_get_{{ v.name }}(void) {
+    return s_shm.{{ v.name }};
+}
+
+bool shm_set_{{ v.name }}({{ v.type }} val) {
+{% if v.min > 0 %}
+    if ((val < ({{ v.type }}){{ v.min }}U) || (val > ({{ v.type }}){{ v.max }}U)) {
+{% else %}
+    if (val > ({{ v.type }}){{ v.max }}U) {
+{% endif %}
+        s_shm.bounds_error_count++;
+        logger_push(LOG_LVL_ERROR, LOG_SRC_SYSTEM, 0xEEU, (uint16_t)val);
+        return false;
+    }
+    s_shm.{{ v.name }} = val;
+    return true;
+}
+
+{% endfor %}

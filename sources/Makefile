@@ -10,11 +10,12 @@ SRCS     = $(filter-out src/shared_mem.c, $(wildcard src/*.c)) src/shared_mem.c
 OBJS     = $(SRCS:.c=.o)
 TARGET   = firmware.elf
 
+
 .PHONY: all clean run
 
 all: $(SHM_GEN) $(TARGET) #dépendances globales pour générer le code 
 
-$(SHM_GEN): $(SHM_CFG) scripts/shared_memory_generator.py #shared_mem.h et .c ont pour dépendance le fichier de configuration JSON et le script python
+include/shared_mem.h src/shared_mem.c: config/shared_vars.json scripts/shared_memory_generator.py
 	python3 scripts/shared_memory_generator.py
 
 $(TARGET): $(OBJS) # l'elf dépend des .o (objets compilés qui eux memes en dessous, dépendent des fichiers de génération)
@@ -22,6 +23,7 @@ $(TARGET): $(OBJS) # l'elf dépend des .o (objets compilés qui eux memes en des
 
 %.o: %.c $(SHM_GEN)
 	$(ARM_CC) $(CFLAGS) -c $< -o $@
+
 
 
 # Lancement QEMU relié au Docker Boîte Noire (UART0:4444, UART1:4445, UDP:8080 & Secret:9999)
@@ -34,4 +36,4 @@ run: $(TARGET)
 		-nographic
 
 clean:
-	rm -f src/*.o $(TARGET)
+	rm -f src/*.o $(TARGET) && rm src/shared_mem.c include/shared_mem.h
