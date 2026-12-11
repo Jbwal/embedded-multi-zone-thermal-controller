@@ -1,0 +1,14 @@
+#ifndef SHARED_MEM_H_
+#define SHARED_MEM_H_
+
+#include <stdint.h>
+#include <stdbool.h>
+
+void shm_init(void);
+
+{% for v in vars %}
+{{ v.type }} shm_get_{{ v.name }}(void);
+bool shm_set_{{ v.name }}({{ v.type }} val);
+{% endfor %}
+
+#endif
