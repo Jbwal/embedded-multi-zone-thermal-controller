@@ -4,8 +4,11 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-#define LEGACY_SERIAL_TIMEOUT_MS = 80
-#define LEGACY_SERIAL_MAX_RETRIES = 3
+#define LEGACY_SERIAL_TIMEOUT_MS 80U
+#define LEGACY_SERIAL_MAX_RETRIES 3U
+#define LEGACY_SOF      0xAAU
+#define LEGACY_ACK_SOF  0xFAU
+#define CMD_RESET_ALARM 0x55U
 
 typedef enum {
     LEGACY_STATUS_IDLE = 0,
@@ -24,5 +27,8 @@ void legacy_serial_poll(void);
 
 /* retourne le statut de la ligne legacy */
 legacy_serial_status_t legacy_serial_get_status(void);
+
+// Checksum computing
+uint8_t legacy_compute_checksum(const uint8_t *data, uint8_t len);
 
 #endif
