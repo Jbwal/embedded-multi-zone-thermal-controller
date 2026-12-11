@@ -12,12 +12,12 @@ TARGET   = firmware.elf
 
 .PHONY: all clean run
 
-all: $(SHM_GEN) $(TARGET)
+all: $(SHM_GEN) $(TARGET) #dépendances globales pour générer le code 
 
-$(SHM_GEN): $(SHM_CFG) scripts/gen_shared_mem.py
+$(SHM_GEN): $(SHM_CFG) scripts/gen_shared_mem.py #shared_mem.h et .c ont pour dépendance le fichier de configuration JSON et le script python
 	python3 scripts/shared_memory_generator.py
 
-$(TARGET): $(OBJS)
+$(TARGET): $(OBJS) # l'elf dépend des .o (objets compilés qui eux memes en dessous, dépendent des fichiers de génération)
 	$(ARM_CC) $(OBJS) -o $@ $(LDFLAGS)
 
 %.o: %.c $(SHM_GEN)
