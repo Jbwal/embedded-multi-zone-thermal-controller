@@ -14,7 +14,7 @@ TARGET   = firmware.elf
 
 all: $(SHM_GEN) $(TARGET) #dépendances globales pour générer le code 
 
-$(SHM_GEN): $(SHM_CFG) scripts/gen_shared_mem.py #shared_mem.h et .c ont pour dépendance le fichier de configuration JSON et le script python
+$(SHM_GEN): $(SHM_CFG) scripts/shared_memory_generator.py #shared_mem.h et .c ont pour dépendance le fichier de configuration JSON et le script python
 	python3 scripts/shared_memory_generator.py
 
 $(TARGET): $(OBJS) # l'elf dépend des .o (objets compilés qui eux memes en dessous, dépendent des fichiers de génération)
