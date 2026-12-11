@@ -2,6 +2,7 @@
 #define HARDWARE_MAP_H_
 
 #include <stdint.h>
+#include <stdbool.h>
 
 #define NUM_ZONES      4U
 #define MMIO_BASE_ADDR 0x20002000UL

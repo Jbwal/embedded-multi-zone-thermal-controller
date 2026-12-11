@@ -1,6 +1,9 @@
 #ifndef BSP_H_
 #define BSP_H_
 
+#include <stdint.h>
+#include <stdbool.h>
+
 /* À appeler en 1ère ligne de main() */
 void     bsp_init(void);
 

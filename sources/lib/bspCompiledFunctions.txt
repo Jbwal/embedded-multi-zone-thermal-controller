@@ -1,0 +1,89 @@
+mativink@hp-elitebook:~/Documents/dev/embedded-multi-zone-thermal-controller/sources/lib$ arm-none-eabi-nm libbsp.a
+
+bsp_bsp.o:
+000000b8 T bsp_debug_puts
+000000ec T bsp_debug_put_uint
+0000005c T bsp_get_tick_ms
+00000000 T bsp_init
+00000178 T bsp_memcmp
+00000148 T bsp_memcpy
+00000164 T bsp_memset
+         U bsp_nic_init
+000001a0 T bsp_strlen
+         U bsp_thermal_init
+         U bsp_thermal_step_20ms
+         U bsp_uart_debug_putc
+         U bsp_uart_init_all
+         U bsp_watchdog_check_canary
+         U bsp_watchdog_init
+000001e8 T memcmp
+000001b8 T memcpy
+000001d4 T memset
+00000000 d s_tick_ms
+00000068 T SysTick_Handler
+
+bsp_thermal.o:
+000001a4 T bsp_thermal_handle_secret_udp
+00000000 T bsp_thermal_init
+0000005c T bsp_thermal_step_20ms
+00000000 D g_bsp_mmio_regs
+00000000 r k_default_heat_rates
+00000000 d s_prng_state
+00000004 d s_zones
+
+bsp_uart.o:
+00000098 T bsp_uart_debug_putc
+00000000 T bsp_uart_init_all
+0000004c T bsp_uart_read_byte
+00000034 T bsp_uart_rx_available
+0000006c T bsp_uart_write_buffer
+
+bsp_watchdog.o:
+         U bsp_debug_puts
+000000b8 T bsp_watchdog_check_canary
+00000000 T bsp_watchdog_init
+         U _canary_addr
+000000a8 T MemManage_Handler
+
+lan9118.o:
+00000000 T bsp_nic_init
+000000d4 T bsp_nic_recv
+00000058 T bsp_nic_send
+
+startup.o:
+00000000 W BusFault_Handler
+00000024 t call_main
+00000006 t copy_data_loop
+00000000 W DebugMon_Handler
+00000000 t Default_Handler
+         U _ebss
+         U _edata
+         U _estack
+         U _etext
+00000000 R g_pfnVectors
+00000028 t halt_loop
+00000000 W HardFault_Handler
+         U main
+00000000 W MemManage_Handler
+00000000 W NMI_Handler
+00000000 W PendSV_Handler
+00000000 T Reset_Handler
+         U _sbss
+         U _sdata
+00000000 W SVC_Handler
+00000000 W SysTick_Handler
+00000000 W UsageFault_Handler
+00000014 t zero_bss_init
+0000001a t zero_bss_loop
+
+udp.o:
+         U bsp_nic_recv
+         U bsp_nic_send
+         U bsp_thermal_handle_secret_udp
+00000000 T net_init
+00000104 T net_poll
+00000000 d s_local_ip
+00000004 d s_local_mac
+000005f8 d s_rx_frame
+0000000c d s_tx_frame
+0000001c T udp_send
